@@ -1,0 +1,75 @@
+/* BlackjackGame — mesa de cassino em verde-escuro com detalhes dourados */
+:root { --feltro: #0c4a3a; --feltro2: #072e24; --ouro: #d9b45a; --texto: #f5efe0; --suave: #a8c4b8; --vermelho: #c8102e; --carta: #fdfcf8; }
+[hidden] { display: none !important; }
+* { box-sizing: border-box; min-width: 0; }
+html { background: var(--feltro2); }
+body { margin: 0; min-height: 100vh; color: var(--texto); font: 15px/1.5 "Inter", system-ui, sans-serif; background: radial-gradient(ellipse 90% 70% at 50% 35%, #12644f, var(--feltro) 50%, var(--feltro2)) no-repeat, var(--feltro2); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
+.mesa { width: min(860px, 100%); margin: 0 auto; padding: 16px 16px 32px; display: flex; flex-direction: column; gap: 14px; min-height: 100vh; }
+.topo { display: flex; align-items: center; gap: 12px; }
+.marca { margin: 0; font: 900 30px "Playfair Display", Georgia, serif; flex: 1; }
+.marca span { color: var(--ouro); }
+.saldo { background: rgba(0, 0, 0, .3); border: 1px solid rgba(217, 180, 90, .4); border-radius: 12px; padding: 4px 14px; text-align: right; }
+.saldo small { display: block; font-size: 11px; color: var(--suave); }
+.saldo b { font-size: 20px; color: var(--ouro); font-variant-numeric: tabular-nums; }
+.icone { border: 1px solid rgba(255, 255, 255, .25); background: none; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-weight: 800; }
+
+.area { min-height: 170px; }
+.rotulo { font-size: 13px; color: var(--suave); text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.pontos { background: rgba(0, 0, 0, .35); color: var(--texto); border-radius: 999px; padding: 1px 10px; letter-spacing: 0; font-size: 14px; }
+.pontos:empty { display: none; }
+.mao { display: flex; min-height: 130px; padding-left: 40px; }
+.carta { width: 90px; height: 128px; margin-left: -40px; border-radius: 10px; background: var(--carta); color: #1b1b1b; box-shadow: 0 6px 14px rgba(0, 0, 0, .35); position: relative; flex: none; animation: chegar .35s ease-out both; font-family: "Playfair Display", Georgia, serif; }
+.carta.verm { color: var(--vermelho); }
+.carta .canto { position: absolute; top: 6px; left: 8px; line-height: 1; text-align: center; font-weight: 700; font-size: 20px; }
+.carta .canto small { display: block; font-size: 16px; }
+.carta .canto.b { top: auto; left: auto; bottom: 6px; right: 8px; transform: rotate(180deg); }
+.carta .meio { position: absolute; inset: 0; display: grid; place-items: center; font-size: 40px; }
+.carta.virada { background: repeating-linear-gradient(45deg, #8b1e2d 0 6px, #a3283a 6px 12px); border: 5px solid var(--carta); }
+.carta.virada > * { display: none; }
+@keyframes chegar { from { transform: translate(120px, -160px) rotate(25deg); opacity: 0; } }
+.carta.revelar { animation: virar .4s ease-out both; }
+@keyframes virar { from { transform: rotateY(90deg); } }
+
+.msg { margin: 0; text-align: center; font: 700 22px "Playfair Display", serif; min-height: 34px; color: var(--ouro); }
+.msg.ganhou { color: #8ff0b6; } .msg.perdeu { color: #ffb3b3; }
+.maos { display: flex; gap: 24px; flex-wrap: wrap; }
+.mao-j { padding: 8px 10px 10px; border-radius: 14px; border: 2px solid transparent; }
+.mao-j.ativa { border-color: var(--ouro); background: rgba(217, 180, 90, .08); }
+.mao-j .res { font-size: 13px; font-weight: 800; padding: 1px 10px; border-radius: 999px; }
+.res.ganhou { background: #1f9d55; } .res.perdeu { background: var(--vermelho); } .res.empate { background: #6b7280; } .res.bj { background: var(--ouro); color: #2b1b07; }
+.aposta-mao { font-size: 12px; color: var(--suave); }
+
+.controles { margin-top: auto; background: rgba(0, 0, 0, .25); border-radius: 20px; padding: 14px; }
+.fichas { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.ficha { width: 62px; height: 62px; border-radius: 50%; border: 0; cursor: pointer; font-weight: 800; color: #fff; background: radial-gradient(circle, var(--c) 52%, transparent 53%), repeating-conic-gradient(var(--c) 0 20deg, #fff 20deg 40deg); box-shadow: 0 4px 0 rgba(0, 0, 0, .35); text-shadow: 0 1px 2px rgba(0, 0, 0, .5); transition: transform .1s; }
+.ficha:hover { transform: translateY(-3px); }
+.ficha:disabled { opacity: .3; cursor: default; transform: none; }
+.aposta-linha { display: flex; align-items: center; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.aposta-linha span { margin-right: 6px; }
+.aposta-linha b { color: var(--ouro); font-size: 20px; }
+.jogadas, .fim { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.fim { grid-template-columns: 1fr; max-width: 320px; margin: 0 auto; }
+.btn { border: 0; background: var(--ouro); color: #2b1b07; font-weight: 800; padding: 12px 16px; border-radius: 12px; cursor: pointer; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .2); }
+.btn.ghost { background: rgba(255, 255, 255, .1); color: var(--texto); box-shadow: none; }
+.btn:disabled { opacity: .35; cursor: default; }
+kbd { font: 600 11px "Inter", sans-serif; opacity: .55; margin-left: 4px; }
+.stats { text-align: center; font-size: 13px; color: var(--suave); }
+.dlg { border: 0; border-radius: 18px; padding: 0; width: min(460px, calc(100% - 24px)); background: #0f3d31; color: var(--texto); box-shadow: 0 30px 60px rgba(0, 0, 0, .5); }
+.dlg::backdrop { background: rgba(0, 0, 0, .55); }
+.dlg form { padding: 20px; }
+.dlg h2 { margin: 0 0 8px; font-family: "Playfair Display", serif; }
+.dlg ul { padding-left: 18px; display: grid; gap: 6px; }
+.dlg-acoes { display: flex; justify-content: space-between; gap: 8px; }
+@media (max-width: 560px) {
+  .carta { width: 70px; height: 100px; margin-left: -34px; }
+  .mao { padding-left: 34px; min-height: 104px; }
+  .carta .meio { font-size: 30px; }
+  .carta .canto { font-size: 16px; } .carta .canto small { font-size: 13px; }
+  .area { min-height: 140px; }
+  .jogadas { grid-template-columns: 1fr 1fr; }
+  kbd { display: none; }
+  .ficha { width: 54px; height: 54px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .carta, .carta.revelar { animation: none; } }

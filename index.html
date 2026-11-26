@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlackjackGame | Vinte e um</title>
+  <meta name="description" content="Blackjack (21) contra a banca com fichas de mentira: apostar, pedir, parar, dobrar e dividir, com placar e saldo salvos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="mesa">
+    <header class="topo">
+      <h1 class="marca">Black<span>jack</span></h1>
+      <div class="saldo"><small>Fichas</small><b id="saldo">1.000</b></div>
+      <button class="icone" id="ajuda-btn" aria-label="Como jogar">?</button>
+    </header>
+
+    <section class="area banca" aria-label="Banca">
+      <div class="rotulo">Banca <span class="pontos" id="pts-banca"></span></div>
+      <div class="mao" id="mao-banca"></div>
+    </section>
+
+    <p class="msg" id="msg" aria-live="polite">Faça sua aposta</p>
+
+    <section class="area jogador" aria-label="Suas mãos">
+      <div class="maos" id="maos"></div>
+    </section>
+
+    <section class="controles">
+      <div class="apostar" id="apostar">
+        <div class="fichas" id="fichas"></div>
+        <div class="aposta-linha">
+          <span>Aposta: <b id="aposta">0</b></span>
+          <button class="btn ghost" id="zerar-aposta">Limpar</button>
+          <button class="btn ghost" id="repetir">Repetir</button>
+          <button class="btn" id="dar" disabled>Dar cartas</button>
+        </div>
+      </div>
+      <div class="jogadas" id="jogadas" hidden>
+        <button class="btn" id="pedir">Pedir <kbd>H</kbd></button>
+        <button class="btn" id="parar">Parar <kbd>S</kbd></button>
+        <button class="btn" id="dobrar">Dobrar <kbd>D</kbd></button>
+        <button class="btn" id="dividir">Dividir <kbd>P</kbd></button>
+      </div>
+      <div class="fim" id="fim" hidden><button class="btn" id="nova">Nova rodada <kbd>Enter</kbd></button></div>
+    </section>
+
+    <footer class="stats" id="stats"></footer>
+  </main>
+
+  <dialog class="dlg" id="ajuda" aria-labelledby="aj-t">
+    <form method="dialog">
+      <h2 id="aj-t">Como jogar</h2>
+      <ul>
+        <li>Chegue mais perto de <b>21</b> que a banca, sem passar.</li>
+        <li>Cartas de figura valem 10; o Ás vale 1 ou 11.</li>
+        <li><b>Blackjack</b> (Ás + carta de 10 logo de cara) paga 3 para 2.</li>
+        <li><b>Dobrar</b>: dobra a aposta e recebe só mais uma carta.</li>
+        <li><b>Dividir</b>: com duas cartas de mesmo valor, separa em duas mãos.</li>
+        <li>A banca pede até 16 e para com 17 ou mais.</li>
+        <li>Fichas são de mentira e ficam salvas no navegador. Se zerar, você ganha 1.000 de novo.</li>
+      </ul>
+      <div class="dlg-acoes"><button class="btn ghost" type="button" id="resetar">Recomeçar do zero</button><button class="btn" value="ok">Entendi</button></div>
+    </form>
+  </dialog>
+  <script src="js/script.js"></script>
+</body>
+</html>
